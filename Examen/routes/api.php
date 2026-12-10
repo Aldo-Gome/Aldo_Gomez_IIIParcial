@@ -24,4 +24,6 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])
         Route::post('/productos', [ProductoController::class, 'store']);
         Route::put('/productos/{id}', [ProductoController::class, 'update'])
             ->whereNumber('id');
+        Route::delete('/productos/{id}', [ProductoController::class, 'destroy'])
+            ->whereNumber('id');
     });
